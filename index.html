@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Gernando Lisanto — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1f1f1f;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --accent: #7bffc4;
+    --accent2: #a8edcb;
+    --text: #f0ede8;
+    --muted: #888785;
+    --muted2: #b5b3ae;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted2);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .lang-toggle {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: transparent;
+    border: 0.5px solid var(--border2);
+    color: var(--accent);
+    padding: 5px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .lang-toggle:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(123,255,196,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123,255,196,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(123,255,196,0.06) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; position: relative; }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+  h1.hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  h1.hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--mono);
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    color: var(--muted2);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted2);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: #0d0d0d;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 12px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    display: inline-block;
+    border: 0.5px solid var(--border2);
+    color: var(--muted2);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 12px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--text);
+    font-weight: 400;
+  }
+  .section-line {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* ABOUT */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted2);
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.85;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .cert-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .cert-card .cert-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .cert-card .cert-detail {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .cert-accent { border-left: 2px solid var(--accent); }
+
+  /* SKILLS */
+  #skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .skill-group {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .skill-group:hover { border-color: var(--border2); }
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted2);
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+  }
+
+  /* EXPERIENCE */
+  #experience .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 0.5px solid var(--border);
+    align-items: start;
+  }
+  #experience .exp-item:first-of-type { padding-top: 0; }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    padding-top: 4px;
+  }
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--muted2);
+    padding: 4px 0;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* PROJECTS */
+  #projects .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .project-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-3px);
+  }
+  .project-card.featured {
+    border-color: rgba(123,255,196,0.2);
+  }
+  .project-card.featured::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .project-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.25;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--muted2);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .project-stack {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 1rem;
+  }
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(123,255,196,0.06);
+    border: 0.5px solid rgba(123,255,196,0.2);
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+  .project-period {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* EDUCATION */
+  #education .edu-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 700px;
+    position: relative;
+  }
+  .edu-card::after {
+    content: '3.35 GPA';
+    position: absolute;
+    right: 2rem; top: 2.5rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(123,255,196,0.06);
+    border: 0.5px solid rgba(123,255,196,0.2);
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+  .edu-school {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .edu-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .edu-details { list-style: none; }
+  .edu-details li {
+    font-size: 0.88rem;
+    color: var(--muted2);
+    padding: 4px 0;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .edu-details li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--surface);
+    border-top: 0.5px solid var(--border);
+  }
+  #contact .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .contact-headline {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .contact-headline em { color: var(--accent); font-style: italic; }
+  .contact-sub {
+    color: var(--muted2);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted2);
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 0.5px solid var(--border2);
+    border-radius: 3px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 0.5px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--bg);
+  }
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .footer-accent { color: var(--accent); }
+
+  /* LANG */
+  [data-en], [data-id] { transition: opacity 0.2s; }
+
+  /* Animate on scroll */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav .nav-links a:not(.lang-btn) { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    #experience .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AGL.dev</div>
+  <div class="nav-links">
+    <a href="#about" data-en="About" data-id="Tentang">Tentang</a>
+    <a href="#skills" data-en="Skills" data-id="Keahlian">Keahlian</a>
+    <a href="#projects" data-en="Projects" data-id="Proyek">Proyek</a>
+    <a href="#experience" data-en="Experience" data-id="Pengalaman">Pengalaman</a>
+    <a href="#contact" data-en="Contact" data-id="Kontak">Kontak</a>
+    <button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span data-en="Software Engineer · Full-Stack Developer" data-id="Software Engineer · Full-Stack Developer">Software Engineer · Full-Stack Developer</span>
+    </div>
+    <h1 class="hero-name">Ahmad<br><em>Gernando</em><br>Lisanto</h1>
+    <p class="hero-title">
+      <span data-en="B.Eng. Informatics · BNSP Certified · Tangerang Selatan, Indonesia" data-id="S.Kom Teknik Informatika · Bersertifikat BNSP · Tangerang Selatan, Indonesia">S.Kom Teknik Informatika · Bersertifikat BNSP · Tangerang Selatan, Indonesia</span>
+    </p>
+    <p class="hero-desc">
+      <span data-en="Informatics Engineering graduate with hands-on experience in full-stack web development, mobile application development, and IoT systems. I build robust digital solutions — from web platforms to smart devices." data-id="Sarjana Teknik Informatika dengan pengalaman langsung dalam pengembangan web full-stack, aplikasi mobile, dan sistem IoT. Saya membangun solusi digital yang andal — dari platform web hingga perangkat pintar.">Sarjana Teknik Informatika dengan pengalaman langsung dalam pengembangan web full-stack, aplikasi mobile, dan sistem IoT. Saya membangun solusi digital yang andal — dari platform web hingga perangkat pintar.</span>
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary" data-en="View Projects" data-id="Lihat Proyek">Lihat Proyek</a>
+      <a href="#contact" class="btn-ghost" data-en="Get In Touch" data-id="Hubungi Saya">Hubungi Saya</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label" data-en="Major Projects" data-id="Proyek Utama">Proyek Utama</div>
+      </div>
+      <div>
+        <div class="stat-num">3.35</div>
+        <div class="stat-label" data-en="GPA / 4.00" data-id="IPK / 4.00">IPK / 4.00</div>
+      </div>
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label" data-en="Tech Stacks" data-id="Teknologi">Teknologi</div>
+      </div>
+      <div>
+        <div class="stat-num">503</div>
+        <div class="stat-label" data-en="TOEFL Score" data-id="Skor TOEFL">Skor TOEFL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-up">
+    <span class="section-num">01</span>
+    <h2 class="section-title" data-en="About Me" data-id="Tentang Saya">Tentang Saya</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p data-en="I hold a degree in Informatics Engineering from Universitas Pamulang with a GPA of 3.35. My academic journey covered software engineering, database systems, mobile development, computer networking, and IoT systems." data-id="Saya memegang gelar Teknik Informatika dari Universitas Pamulang dengan IPK 3.35. Perjalanan akademik saya mencakup rekayasa perangkat lunak, sistem basis data, pengembangan mobile, jaringan komputer, dan sistem IoT.">Saya memegang gelar Teknik Informatika dari Universitas Pamulang dengan IPK 3.35. Perjalanan akademik saya mencakup rekayasa perangkat lunak, sistem basis data, pengembangan mobile, jaringan komputer, dan sistem IoT.</p>
+      <p data-en="My thesis explored a <strong>Smart Garden System using IoT</strong> — integrating NodeMCU ESP8266 with the Blynk platform for automated soil monitoring and water pump control. This project reflects my passion for building systems that solve real-world problems." data-id="Skripsi saya mengeksplorasi <strong>Sistem Smart Garden berbasis IoT</strong> — mengintegrasikan NodeMCU ESP8266 dengan platform Blynk untuk pemantauan tanah otomatis dan kendali pompa air. Proyek ini mencerminkan semangat saya membangun sistem yang memecahkan masalah nyata.">Skripsi saya mengeksplorasi <strong>Sistem Smart Garden berbasis IoT</strong> — mengintegrasikan NodeMCU ESP8266 dengan platform Blynk untuk pemantauan tanah otomatis dan kendali pompa air. Proyek ini mencerminkan semangat saya membangun sistem yang memecahkan masalah nyata.</p>
+      <p data-en="I thrive in collaborative environments and communicate well with end users and clients to deliver solutions that truly fit their needs." data-id="Saya berkembang dalam lingkungan kolaboratif dan berkomunikasi baik dengan pengguna serta klien untuk menghadirkan solusi yang benar-benar sesuai dengan kebutuhan mereka.">Saya berkembang dalam lingkungan kolaboratif dan berkomunikasi baik dengan pengguna serta klien untuk menghadirkan solusi yang benar-benar sesuai dengan kebutuhan mereka.</p>
+    </div>
+    <div class="fade-up">
+      <div class="cert-card cert-accent">
+        <div class="cert-name">BNSP Software Engineer</div>
+        <div class="cert-detail">No. 07086/SKK/LSP-UNPAM/2023 · Universitas Pamulang</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name" data-en="TOEFL Prediction Test" data-id="Tes Prediksi TOEFL">Tes Prediksi TOEFL</div>
+        <div class="cert-detail" data-en="Score: 503 (Intermediate) · Lembaga Bahasa UNPAM · 2023" data-id="Skor: 503 (Menengah) · Lembaga Bahasa UNPAM · 2023">Skor: 503 (Menengah) · Lembaga Bahasa UNPAM · 2023</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name" data-en="Community Service Program" data-id="Pengabdian Kepada Masyarakat">Pengabdian Kepada Masyarakat</div>
+        <div class="cert-detail" data-en="Oct 2021 – Mar 2022 · Universitas Pamulang" data-id="Okt 2021 – Mar 2022 · Universitas Pamulang">Okt 2021 – Mar 2022 · Universitas Pamulang</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-up">
+    <span class="section-num">02</span>
+    <h2 class="section-title" data-en="Skills" data-id="Keahlian">Keahlian</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group fade-up">
+      <div class="skill-group-title" data-en="Languages" data-id="Bahasa Pemrograman">Bahasa Pemrograman</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Kotlin</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title" data-en="Web Development" data-id="Pengembangan Web">Pengembangan Web</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Laravel</span>
+        <span class="skill-tag">Native PHP</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title" data-en="Mobile Development" data-id="Pengembangan Mobile">Pengembangan Mobile</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Android Native</span>
+        <span class="skill-tag">Flutter</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">IoT</div>
+      <div class="skill-tags">
+        <span class="skill-tag">NodeMCU ESP8266</span>
+        <span class="skill-tag">Blynk IoT</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title" data-en="Data & Database" data-id="Data & Basis Data">Data & Basis Data</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title" data-en="Tools & Soft Skills" data-id="Alat & Soft Skills">Alat & Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">MS Office</span>
+        <span class="skill-tag" data-en="Teamwork" data-id="Kerja Tim">Kerja Tim</span>
+        <span class="skill-tag" data-en="Problem-Solving" data-id="Pemecahan Masalah">Pemecahan Masalah</span>
+        <span class="skill-tag" data-en="Fast Learner" data-id="Cepat Belajar">Cepat Belajar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-up">
+    <span class="section-num">03</span>
+    <h2 class="section-title" data-en="Projects" data-id="Proyek">Proyek</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card featured fade-up">
+      <div class="project-num">PROJECT 01 · THESIS</div>
+      <div class="project-name" data-en="Smart Garden IoT System" data-id="Sistem Smart Garden IoT">Sistem Smart Garden IoT</div>
+      <p class="project-desc" data-en="Automated smart garden device using NodeMCU ESP8266 microcontroller. Integrated soil moisture sensors, water pump automation, and remote monitoring via the Blynk mobile app, with a companion HTML dashboard." data-id="Perangkat kebun pintar otomatis menggunakan mikrokontroler NodeMCU ESP8266. Mengintegrasikan sensor kelembaban tanah, otomasi pompa air, dan pemantauan jarak jauh melalui aplikasi Blynk, dilengkapi dashboard HTML.">Perangkat kebun pintar otomatis menggunakan mikrokontroler NodeMCU ESP8266. Mengintegrasikan sensor kelembaban tanah, otomasi pompa air, dan pemantauan jarak jauh melalui aplikasi Blynk, dilengkapi dashboard HTML.</p>
+      <div class="project-stack">
+        <span class="stack-tag">C++</span>
+        <span class="stack-tag">C</span>
+        <span class="stack-tag">NodeMCU ESP8266</span>
+        <span class="stack-tag">Blynk IoT</span>
+        <span class="stack-tag">HTML</span>
+      </div>
+      <div class="project-period">Nov 2023 – Mar 2024</div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-num">PROJECT 02 · WORK PRACTICE</div>
+      <div class="project-name" data-en="Manda Kitchen E-Commerce" data-id="E-Commerce Manda Kitchen">E-Commerce Manda Kitchen</div>
+      <p class="project-desc" data-en="Full e-commerce website built from scratch for a food business client. Features include product catalog, shopping cart, and order management. Gathered requirements directly from the client." data-id="Website e-commerce penuh yang dibangun dari awal untuk klien bisnis kuliner. Fitur meliputi katalog produk, keranjang belanja, dan manajemen pesanan. Kebutuhan dikumpulkan langsung dari klien.">Website e-commerce penuh yang dibangun dari awal untuk klien bisnis kuliner. Fitur meliputi katalog produk, keranjang belanja, dan manajemen pesanan. Kebutuhan dikumpulkan langsung dari klien.</p>
+      <div class="project-stack">
+        <span class="stack-tag">PHP Native</span>
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">MySQL</span>
+      </div>
+      <div class="project-period">Mar 2022 – May 2023</div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-num">PROJECT 03 · ONGOING</div>
+      <div class="project-name">Ringua Language Learning</div>
+      <p class="project-desc" data-en="Creating structured and engaging language learning content for the Ringua web platform. Developing lesson materials, exercises, and written guides tailored for language learners." data-id="Membuat konten pembelajaran bahasa yang terstruktur dan menarik untuk platform web Ringua. Mengembangkan materi pelajaran, latihan, dan panduan tertulis yang disesuaikan untuk pelajar bahasa.">Membuat konten pembelajaran bahasa yang terstruktur dan menarik untuk platform web Ringua. Mengembangkan materi pelajaran, latihan, dan panduan tertulis yang disesuaikan untuk pelajar bahasa.</p>
+      <div class="project-stack">
+        <span class="stack-tag" data-en="Content Writing" data-id="Penulisan Konten">Penulisan Konten</span>
+        <span class="stack-tag" data-en="Curriculum Design" data-id="Desain Kurikulum">Desain Kurikulum</span>
+      </div>
+      <div class="project-period" data-en="Mar 2026 – Present" data-id="Mar 2026 – Sekarang">Mar 2026 – Sekarang</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <span class="section-num">04</span>
+    <h2 class="section-title" data-en="Experience" data-id="Pengalaman">Pengalaman</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-item fade-up">
+    <div class="exp-date">Feb 2018 – Mar 2018</div>
+    <div>
+      <div class="exp-company">KEMENTERIAN PAN-RB</div>
+      <div class="exp-role" data-en="IT Support Intern" data-id="Magang IT Support">Magang IT Support</div>
+      <ul class="exp-bullets">
+        <li data-en="Diagnosed and resolved internet connectivity issues for end-users under supervisor guidance" data-id="Mendiagnosis dan menyelesaikan masalah koneksi internet untuk pengguna akhir di bawah bimbingan supervisor">Mendiagnosis dan menyelesaikan masalah koneksi internet untuk pengguna akhir di bawah bimbingan supervisor</li>
+        <li data-en="Documented and escalated network errors, assisted in physical network equipment repair" data-id="Mendokumentasikan dan mengeskalaasi kesalahan jaringan, membantu perbaikan perangkat jaringan fisik">Mendokumentasikan dan mengeskalaasi kesalahan jaringan, membantu perbaikan perangkat jaringan fisik</li>
+        <li data-en="Identified and reported UI/UX bugs on internal government websites" data-id="Mengidentifikasi dan melaporkan bug UI/UX pada situs web internal pemerintah">Mengidentifikasi dan melaporkan bug UI/UX pada situs web internal pemerintah</li>
+      </ul>
+    </div>
+  </div>
+  <div class="exp-item fade-up">
+    <div class="exp-date">Mar 2022 – May 2023</div>
+    <div>
+      <div class="exp-company" data-en="WORK PRACTICE" data-id="KERJA PRAKTIK">KERJA PRAKTIK</div>
+      <div class="exp-role" data-en="Full-Stack Web Developer" data-id="Pengembang Web Full-Stack">Pengembang Web Full-Stack</div>
+      <ul class="exp-bullets">
+        <li data-en="Developed a complete e-commerce platform for Manda Kitchen using native PHP from scratch" data-id="Mengembangkan platform e-commerce lengkap untuk Manda Kitchen menggunakan PHP native dari awal">Mengembangkan platform e-commerce lengkap untuk Manda Kitchen menggunakan PHP native dari awal</li>
+        <li data-en="Implemented product catalog, shopping cart, and order management features" data-id="Mengimplementasikan fitur katalog produk, keranjang belanja, dan manajemen pesanan">Mengimplementasikan fitur katalog produk, keranjang belanja, dan manajemen pesanan</li>
+        <li data-en="Collaborated directly with client to gather requirements and deliver a working system" data-id="Berkolaborasi langsung dengan klien untuk mengumpulkan kebutuhan dan menghadirkan sistem yang berfungsi">Berkolaborasi langsung dengan klien untuk mengumpulkan kebutuhan dan menghadirkan sistem yang berfungsi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-up">
+    <span class="section-num">05</span>
+    <h2 class="section-title" data-en="Education" data-id="Pendidikan">Pendidikan</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-card fade-up">
+    <div class="edu-school" data-en="UNIVERSITAS PAMULANG · TANGERANG SELATAN" data-id="UNIVERSITAS PAMULANG · TANGERANG SELATAN">UNIVERSITAS PAMULANG · TANGERANG SELATAN</div>
+    <div class="edu-degree" data-en="Bachelor of Informatics Engineering (S.Kom)" data-id="Sarjana Teknik Informatika (S.Kom)">Sarjana Teknik Informatika (S.Kom)</div>
+    <div class="edu-period">Sep 2019 – Mar 2024</div>
+    <ul class="edu-details">
+      <li data-en="Relevant coursework: Software Engineering, Database Systems, Mobile App Development, Computer Networking, IoT Systems" data-id="Mata kuliah relevan: Rekayasa Perangkat Lunak, Sistem Basis Data, Pengembangan Aplikasi Mobile, Jaringan Komputer, Sistem IoT">Mata kuliah relevan: Rekayasa Perangkat Lunak, Sistem Basis Data, Pengembangan Aplikasi Mobile, Jaringan Komputer, Sistem IoT</li>
+      <li data-en="Thesis: Smart Garden System Based on IoT Using NodeMCU ESP8266 with BLYNK Integration" data-id="Skripsi: Sistem Smart Garden Berbasis IoT Menggunakan NodeMCU ESP8266 dengan Integrasi BLYNK">Skripsi: Sistem Smart Garden Berbasis IoT Menggunakan NodeMCU ESP8266 dengan Integrasi BLYNK</li>
+      <li data-en="Accredited B · GPA 3.35 / 4.00" data-id="Akreditasi B · IPK 3.35 / 4.00">Akreditasi B · IPK 3.35 / 4.00</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header fade-up" style="justify-content:center; border:none; margin-bottom:1rem;">
+      <span class="section-num">06</span>
+    </div>
+    <h2 class="contact-headline fade-up" data-en="Let's build something <em>together</em>" data-id="Mari bangun sesuatu <em>bersama</em>">Mari bangun sesuatu <em>bersama</em></h2>
+    <p class="contact-sub fade-up" data-en="Open to full-time roles, freelance projects, and collaborations in web development, mobile, or IoT." data-id="Terbuka untuk pekerjaan penuh waktu, proyek freelance, dan kolaborasi di bidang pengembangan web, mobile, atau IoT.">Terbuka untuk pekerjaan penuh waktu, proyek freelance, dan kolaborasi di bidang pengembangan web, mobile, atau IoT.</p>
+    <div class="contact-links fade-up">
+      <a href="mailto:ahmadgernando711@gmail.com" class="contact-link">
+        ✉ ahmadgernando711@gmail.com
+      </a>
+      <a href="tel:+6281591763100" class="contact-link">
+        ☎ +62 815 9176 310
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2024 <span class="footer-accent">Ahmad Gernando Lisanto</span></div>
+  <div class="footer-text" data-en="Tangerang Selatan, Indonesia" data-id="Tangerang Selatan, Indonesia">Tangerang Selatan, Indonesia</div>
+</footer>
+
+<script>
+let lang = 'id';
+
+function toggleLang() {
+  lang = lang === 'id' ? 'en' : 'id';
+  document.getElementById('langBtn').textContent = lang === 'id' ? 'EN' : 'ID';
+  document.documentElement.lang = lang;
+  applyLang();
+}
+
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const text = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+    if (text) el.innerHTML = text;
+  });
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), 0);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
